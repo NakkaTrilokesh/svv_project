@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Compare Test Results</title>
+
+    <style>
+        body { font-family: Arial; }
+        .box { margin: 10px 0; }
+        .reg { color: red; font-weight: bold; }
+        .fix { color: green; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+
+<h2>Compare Test Results</h2>
+
+<div class="box">
+    Build 1<br>
+    <textarea id="b1" rows="6" cols="40"></textarea>
+</div>
+
+<div class="box">
+    Build 2<br>
+    <textarea id="b2" rows="6" cols="40"></textarea>
+</div>
+
+<button onclick="compare()">Compare</button>
+
+<h3>Result</h3>
+<div id="result"></div>
+
+<script>
+    function compare() {
+
+      let a = document.getElementById("b1").value.split("\n");
+      let b = document.getElementById("b2").value.split("\n");
+
+      let reg = [];
+      let fix = [];
+
+      for (let i = 0; i < a.length; i++) {
+
+        if (a[i].includes("PASS") && b[i].includes("FAIL"))
+          reg.push(a[i].split(" ")[0]);
+
+        if (a[i].includes("FAIL") && b[i].includes("PASS"))
+          fix.push(a[i].split(" ")[0]);
+      }
+
+      document.getElementById("result").innerHTML =
+        "<span class='reg'>Regressions: " + reg.length +
+        "</span><br>" +
+        reg.join(", ") +
+        "<br><br>" +
+        "<span class='fix'>Fixed Tests: " + fix.length +
+        "</span><br>" +
+        fix.join(", ");
+    }
+</script>
+
+</body>
+</html>
